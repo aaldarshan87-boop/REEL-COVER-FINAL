@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reel Covers</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--up:#1a0808c4;--line:#4a1414;--y:#ff3b3b;--soft:#e09a9a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#000}body{margin:0;color:var(--y);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:70px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);line-height:1.05;letter-spacing:-.02em}h2{font-size:21px;line-height:1.2}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.soft{color:var(--soft)}.sm{font-size:14px}
+button,.btn,select,input,textarea{font:inherit;color:var(--y);background:var(--up);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 16px}
+button,.btn{font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--y)}button:active,.btn:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
+.main,[aria-pressed=true]{background:var(--y);color:#000;border-color:var(--y)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}::placeholder{color:#a86464}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vh{position:absolute;width:1px!important;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
+#gate{min-height:90vh;display:grid;place-content:center;gap:16px;justify-items:start}#gate form{display:flex;flex-wrap:wrap;gap:10px}
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}header .w{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:12px}
+section{padding-block:20px 4px}section h2{margin-bottom:10px}
+.acc{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.acc button{border:0;border-radius:0}.acc .x{padding-inline:12px;border-left:1px solid var(--line)}
+.steps{display:grid;gap:16px;max-width:680px;margin:14px 0 20px;padding:0;list-style:none}.steps li,.step{display:grid;gap:8px;background:var(--up);border:1px solid var(--line);border-radius:16px;padding:16px}.steps input{width:100%;background:#000}
+.ok>b::after{content:"Done";margin-left:10px;background:var(--y);color:#000;border-radius:7px;padding:1px 9px;font-size:13px}.steps .btn{justify-self:start}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;flex:1 1 240px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.tools h2{margin:0!important}
+.cap{display:grid;gap:10px;padding-bottom:12px}.cap textarea{min-height:100px;width:100%;resize:vertical;background:#000}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-block:12px}#more{display:flex;margin:10px auto}
+.card.fin{opacity:.72}.step2{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;align-items:center}.step2 button{padding:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two>*{padding-inline:6px}
+footer{padding-block:28px 10px;text-align:center}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--y);color:#000;font-weight:600;border-radius:14px;padding:12px 18px;width:max-content;max-width:92vw;z-index:9}
+.card{background:var(--up);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card canvas{width:100%;aspect-ratio:9/16;border-radius:11px;display:block;background:#222}.card select{width:100%;background:#000}
+.name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at{display:flex;justify-content:space-between;font-size:14px}
+input[type=range]{width:100%;margin:0;padding:0;min-height:40px;border:0;background:none;accent-color:var(--y);cursor:grab;touch-action:pan-y}
+dialog{background:#1a0808;color:var(--y);border:1px solid var(--y);border-radius:20px;padding:24px;max-width:min(460px,92vw)}dialog::backdrop{background:#000c}dialog>*+*{margin-top:14px}dialog p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto}
+@media(max-width:620px){header .w{flex-wrap:wrap}#grid{grid-template-columns:minmax(0,1fr)}.card canvas{max-height:62vh;width:auto;max-width:100%;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="gate" class="w" hidden><h1>Reel Covers</h1><p class="soft" id="gatep">Enter your username and password for this site. They are not your Instagram login.</p><form id="login"><input id="un" aria-label="Username" placeholder="Username" autocomplete="username" autocapitalize="none" required><input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required><button class="main">Open</button></form><form id="first" hidden><input id="f-code" aria-label="Setup code" placeholder="Setup code" autocomplete="off" required><input id="f-un" aria-label="New username" placeholder="Choose a username" minlength="3" maxlength="40" autocomplete="username" autocapitalize="none" required><input id="f-pw" type="password" aria-label="New site password" placeholder="New password (10+)" minlength="10" autocomplete="new-password" required><button class="main">Create login</button></form><p id="pwmsg" role="alert"></p></main>
+<div id="app" hidden>
+<header><div class="w"><h1>Reel Covers</h1><nav class="row"><button id="t-post" aria-pressed="true">Covers</button><button id="t-set" aria-pressed="false">Setup</button><button id="out">Lock</button></nav></div></header>
+<main class="w" id="postv">
+<section><div class="row"><span class="row" id="accs"></span><button id="connect">Add account</button></div></section>
+<section class="tools"><h2 id="gridh"></h2><div class="row"><button id="f-todo" aria-pressed="true">To do</button><button id="f-done" aria-pressed="false">Done</button><button id="auto">Pick best frame for all</button><button id="stop" hidden>Stop</button></div></section>
+<details id="capbox"><summary>Same caption for every reel (optional)</summary><div class="cap"><textarea id="caption" maxlength="2200" aria-label="Caption" placeholder="Write it once, then copy it into each reel"></textarea><button id="copycap" style="justify-self:start">Copy caption</button></div></details>
+<div id="grid"></div><p id="empty" class="soft"></p><button id="more" hidden>Load more reels</button>
+</main>
+<main class="w" id="setv" hidden><form id="setf">
+<section><h2>Set up everything here</h2><p class="soft" id="setst"></p></section>
+<ol class="steps">
+<li><b>Create your free Meta app</b><span class="soft sm">Choose the Business type, then add Instagram and open API setup with Instagram login. Your Instagram accounts must be Business or Creator accounts.</span><a class="btn" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Open Meta for Developers</a></li>
+<li id="k-url"><b>Check this site's address</b><label for="s-url" class="soft sm">Use https and your own domain</label><input id="s-url" type="url" placeholder="https://covers.example.com" autocomplete="off"></li>
+<li><b>Paste this redirect address into Meta</b><span class="soft sm">Meta app, Instagram, API setup with Instagram login, Business login settings, OAuth redirect URIs</span><span class="row"><code id="s-cb"></code><button type="button" id="s-copy">Copy</button></span></li>
+<li id="k-id"><b>Instagram App ID</b><label for="s-id" class="soft sm">On the same Meta screen. It is not the main Meta app ID.</label><input id="s-id" inputmode="numeric" autocomplete="off" placeholder="Numbers only"></li>
+<li id="k-sec"><b>Instagram App Secret</b><label for="s-sec" class="soft sm" id="s-seclab"></label><input id="s-sec" type="password" autocomplete="new-password"></li>
+</ol>
+<details id="s-pw"><summary>Change site password</summary><div class="steps"><label for="s-old">Current password</label><input id="s-old" type="password" autocomplete="current-password"><label for="s-new">New password, 10 characters or more</label><input id="s-new" type="password" autocomplete="new-password"></div></details>
+<div class="row" style="margin-top:20px"><button class="main" id="s-save">Save setup</button><span id="s-msg" role="status"></span></div>
+</form>
+<div class="steps"><div class="step" id="k-acc"><b>Add your Instagram accounts</b><span class="soft sm">First add each account to your Meta app, on the same Meta screen, and accept the invitation in Instagram if it asks. Then log in here, one account at a time.</span><span class="row" id="accs2"></span><span class="row"><a class="btn" id="connect2" href="/connect">Log in with Instagram</a></span><span class="soft sm" id="acc2msg" role="status"></span></div>
+<button class="main" id="s-go" hidden>Choose covers</button></div>
+</main>
+<footer class="w soft sm">Made By Dev Pavasiya</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<dialog id="ask"><h2 id="askh"></h2><p id="askp" class="soft"></p><div class="row"><button id="yes" class="main">Post now</button><button id="no">Go back</button></div></dialog>
+<canvas id="snow" aria-hidden="true"></canvas><script src="/app.js"></script><script src="/snow.js"></script></body></html>
