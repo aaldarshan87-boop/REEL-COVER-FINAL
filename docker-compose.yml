@@ -1,0 +1,16 @@
+services:
+  reel-covers:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment: # optional: values here (or in a .env file) override the Setup page
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      IG_APP_ID: "${IG_APP_ID:-}"
+      IG_APP_SECRET: "${IG_APP_SECRET:-}"
+      SITE_USERNAME: "${SITE_USERNAME:-}"
+      SITE_PASSWORD: "${SITE_PASSWORD:-}"
+      SECRET_KEY: "${SECRET_KEY:-}"
+    ports: ["127.0.0.1:3050:3000"]
+    volumes: ["covers-data:/data"]
+volumes:
+  covers-data:
